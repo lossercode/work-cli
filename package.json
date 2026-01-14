@@ -1,0 +1,26 @@
+{
+  "name": "work-cli",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "work": "./src/index.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lossercode/work-cli.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lossercode/work-cli/issues"
+  },
+  "homepage": "https://github.com/lossercode/work-cli#readme",
+  "description": "",
+  "dependencies": {
+    "commander": "^14.0.2"
+  }
+}
