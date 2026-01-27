@@ -1,38 +1,33 @@
 import fs from 'fs';
-
 export const generateServiceFile = (fileName, path) => {
-    if(!path){
-      path = process.cwd();
+    if (!path) {
+        path = process.cwd();
     }
     const content = serviceFileTemplate(fileName);
     fs.writeFileSync(`${path}/${fileName}.service.ts`, content);
-}
-
+};
 export const generateViewFile = (fileName, path) => {
-    if(!path){
-      path = process.cwd();
+    if (!path) {
+        path = process.cwd();
     }
     const content = viewFileTemplate(fileName);
     fs.writeFileSync(`${path}/${fileName}.tsx`, content);
-}
-
+};
 export const generateCssFile = (fileName, path) => {
-    if(!path){
-      path = process.cwd();
+    if (!path) {
+        path = process.cwd();
     }
     const content = cssFileTemplate(fileName);
     fs.writeFileSync(`${path}/${fileName}.style.ts`, content);
-}
-
+};
 export const generateAllFiles = (folderName) => {
-  // 创建目录，然后分别写入文件
-  fs.mkdirSync(`${folderName}`);
-  const path = `${process.cwd()}/${folderName}`;
-  generateServiceFile(folderName, path);
-  generateViewFile(folderName, path);
-  generateCssFile(folderName, path);
-}
-
+    // 创建目录，然后分别写入文件
+    fs.mkdirSync(`${folderName}`);
+    const path = `${process.cwd()}/${folderName}`;
+    generateServiceFile(folderName, path);
+    generateViewFile(folderName, path);
+    generateCssFile(folderName, path);
+};
 const serviceFileTemplate = (name) => {
     return `import { getService, Service, Injectable } from '@mcfe/rsjs-core';
 import { LoggerService, PageStatus } from '@mcfe/bd-seed-framework';
@@ -51,8 +46,7 @@ export class ${name} extends Service {
     
     };
 }`;
-}
-
+};
 const viewFileTemplate = (name) => {
     return `import React, { useEffect } from 'react';
 import {
@@ -97,8 +91,7 @@ export default view(() => {
   );
 });
 `;
-}
-
+};
 const cssFileTemplate = (name) => {
     return `import { StyleSheet } from '@mrn/react-native';
 export default StyleSheet.create({
@@ -107,5 +100,4 @@ export default StyleSheet.create({
   }
 });
 `;
-}
-
+};

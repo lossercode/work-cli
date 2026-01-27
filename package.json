@@ -4,9 +4,13 @@
   "main": "index.js",
   "type": "module",
   "bin": {
-    "work": "./src/index.js"
+    "work": "./dist/index.js"
   },
   "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "tsx watch ./src/index.ts",
+    "prepublishOnly": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -21,6 +25,12 @@
   "homepage": "https://github.com/lossercode/work-cli#readme",
   "description": "",
   "dependencies": {
-    "commander": "^14.0.2"
+    "commander": "^14.0.2",
+    "openai": "^6.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   }
 }

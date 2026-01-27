@@ -1,8 +1,8 @@
 #! /usr/bin/env node
 
-// ECMAScript (.mjs)
 import { Command } from 'commander';
 import { generateServiceFile, generateViewFile, generateCssFile, generateAllFiles } from './generateFile.js';
+import { startChat } from './agent/index.js';
 const program = new Command();
 
 program
@@ -12,11 +12,12 @@ program
   .option('-v, --view <pathName>', '生成 view 文件')
   .option('-c, --css <pathName>', '生成 css 文件')
   .option('-f, --folder <pathName>', '生成所有文件')
+  .option('--chat', '开始 chat 对话')
   .parse(process.argv);
 
 const main = () => {
   const options = program.opts();
-  const { service, view, css, folder } = options || {};
+  const { service, view, css, folder, chat } = options || {};
   if (service) {
     generateServiceFile(service);
   }
@@ -29,7 +30,9 @@ const main = () => {
   if (folder) {
     generateAllFiles(folder);
   }
+  if (chat) {
+    startChat();
+  }
 }
 
 main();
-
