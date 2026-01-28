@@ -2,9 +2,12 @@ import OpenAI from 'openai';
 
 const MODEL = 'iflow-rome-30ba3b'
 
+
+console.warn('当前模型为：', process.env.API_KEY)
+
 // 初始化 OpenAI 客户端
 const openai = new OpenAI({
-    apiKey: '',
+    apiKey: process.env.API_KEY,
     baseURL: 'https://apis.iflow.cn/v1'
 });
 
